@@ -22,6 +22,11 @@ Regla: cada cambio nuevo suma un renglón acá, en la misma entrega (commit) que
 
 ---
 
+## 2026-12-11
+
+- [PROPIO] `docker-compose.dev.yml`: Mailpit publica también su SMTP en `127.0.0.1:1026`, para que
+  Liquidaciones (otro compose) mande ahí los correos del portal de productores en la PC.
+
 ## 2026-11-27
 
 - **[PROPIO]** Se borró el plugin `andinaproductores` ("Mis ventas" y Organizador → Productores). El portal del

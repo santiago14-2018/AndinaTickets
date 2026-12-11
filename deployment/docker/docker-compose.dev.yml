@@ -41,6 +41,7 @@ services:
     restart: unless-stopped
     ports:
       - "8026:8025"   # UI web de Mailpit (http://localhost:8026)
+      - "127.0.0.1:1026:1025"   # SMTP, para que Liquidaciones (otro compose) mande acá sus correos
     volumes:
       - andina_dev_mailpit:/data
     environment:
