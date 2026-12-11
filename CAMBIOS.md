@@ -26,6 +26,11 @@ Regla: cada cambio nuevo suma un renglón acá, en la misma entrega (commit) que
 
 - [PROPIO] `docker-compose.dev.yml`: Mailpit publica también su SMTP en `127.0.0.1:1026`, para que
   Liquidaciones (otro compose) mande ahí los correos del portal de productores en la PC.
+- [PROPIO] Plan de butacas (`andinaseating/event_views.py`, `event.html`): los números de arriba cuentan lo que
+  la tienda puede vender. Antes, "Reyes en enero" decía 300 libres y la tienda vende 150. Ahora muestra butacas
+  en la sala, a la venta, vendidas y libres, y una nota cuando no coinciden: butacas sin producto (o con un
+  producto sin cupo) y butacas afuera porque el cupo es menor que el sector. Las libres no pasan de lo que
+  queda en el cupo. Lo mismo en la tabla de fechas de las series. 3 pruebas nuevas en `test_plan_conteo.py`.
 
 ## 2026-11-27
 

@@ -15,19 +15,30 @@
         <div class="alert alert-danger">{{ e }}</div>
     {% endfor %}
 
-    {% if stats and request.event.seating_plan %}
+    {% if stats %}
         <div class="row">
-            <div class="col-sm-4"><div class="panel panel-default"><div class="panel-body text-center">
-                <div class="h2">{{ stats.total }}</div>butacas
+            <div class="col-sm-3"><div class="panel panel-default"><div class="panel-body text-center">
+                <div class="h2">{{ stats.total }}</div>butacas en la sala
             </div></div></div>
-            <div class="col-sm-4"><div class="panel panel-default"><div class="panel-body text-center">
+            <div class="col-sm-3"><div class="panel panel-default"><div class="panel-body text-center">
+                <div class="h2">{{ stats.a_la_venta }}</div>a la venta
+            </div></div></div>
+            <div class="col-sm-3"><div class="panel panel-default"><div class="panel-body text-center">
                 <div class="h2">{{ stats.taken }}</div>vendidas
             </div></div></div>
-            <div class="col-sm-4"><div class="panel panel-default"><div class="panel-body text-center">
+            <div class="col-sm-3"><div class="panel panel-default"><div class="panel-body text-center">
                 <div class="h2">{{ stats.free }}</div>libres
             </div></div></div>
         </div>
+        {% if stats.sin_venta or stats.fuera_de_cupo %}
+            <p class="text-muted">
+                La tienda vende {{ stats.a_la_venta }} de las {{ stats.total }} butacas:
+                {% if stats.sin_venta %}{{ stats.sin_venta }} no tienen producto con cupo{% if stats.fuera_de_cupo %}, y {% endif %}{% endif %}{% if stats.fuera_de_cupo %}{{ stats.fuera_de_cupo }} quedan afuera porque el cupo es menor que el sector{% endif %}.
+                Para venderlas, conectá el sector con un producto o agrandá el cupo en Productos → Cuotas.
+            </p>
+        {% endif %}
     {% endif %}
+
 
     <form method="get" class="panel panel-default">
         <div class="panel-heading"><h3 class="panel-title">1. Sala</h3></div>
@@ -131,6 +142,7 @@
                             <th>Fecha</th>
                             <th>Sala actual</th>
                             <th class="text-right">Butacas</th>
+                            <th class="text-right">A la venta</th>
                             <th class="text-right">Vendidas</th>
                             <th class="text-right">Libres</th>
                         </tr>
@@ -144,9 +156,10 @@
                                 </td>
                                 <td><label for="date-{{ d.se.pk }}">{{ d.se.name }} – {{ d.se.get_date_range_display }}</label></td>
                                 <td>{% if d.plan %}{{ d.plan.name }}{% else %}<span class="text-muted">Sin plano</span>{% endif %}</td>
-                                <td class="text-right">{{ d.total }}</td>
-                                <td class="text-right">{{ d.taken }}</td>
-                                <td class="text-right">{{ d.free }}</td>
+                                <td class="text-right">{{ d.stats.total|default:"0" }}</td>
+                                <td class="text-right">{{ d.stats.a_la_venta|default:"0" }}</td>
+                                <td class="text-right">{{ d.stats.taken|default:"0" }}</td>
+                                <td class="text-right">{{ d.stats.free|default:"0" }}</td>
                             </tr>
                         {% endfor %}
                         </tbody>

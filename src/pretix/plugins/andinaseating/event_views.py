@@ -15,7 +15,7 @@ from django.urls import reverse
 from django.utils.functional import cached_property
 from django.views.generic import TemplateView
 
-from pretix.base.models import Item, Quota, SeatingPlan
+from pretix.base.models import Item, Quota, SeatingPlan, SubEvent
 from pretix.base.services.seating import (
     SeatProtected, generate_seats, validate_plan_change,
 )
@@ -40,6 +40,53 @@ def parse_price(text):
     if value < 0:
         raise ValidationError('El precio no puede ser negativo.')
     return value
+
+
+def seat_stats(target):
+    """
+    Butacas de un evento sin fechas o de una fecha, contadas como las vende la tienda:
+    - total: las del plano;
+    - sin_venta: sin producto, o con un producto que no tiene cupo (la tienda no las ofrece);
+    - fuera_de_cupo: las que sobran cuando el cupo del producto es menor que sus butacas;
+    - a_la_venta: total menos esas dos;
+    - taken: vendidas; free: libres para la tienda, como mucho lo que queda en el cupo.
+    """
+    subevent = target if isinstance(target, SubEvent) else None
+    event = subevent.event if subevent else target
+    seats = list(event.seats.filter(subevent=subevent).values_list('pk', 'product_id'))
+    free_ids = set(target.free_seats().values_list('pk', flat=True))
+
+    quota_of = {}
+    for q in event.quotas.filter(subevent=subevent).prefetch_related('items').order_by('pk'):
+        for item in q.items.all():
+            quota_of.setdefault(item.pk, q)
+
+    sin_venta, by_quota = 0, {}
+    for pk, product in seats:
+        q = quota_of.get(product) if product else None
+        if not q:
+            sin_venta += 1
+            continue
+        group = by_quota.setdefault(q.pk, {'quota': q, 'seats': 0, 'free': 0})
+        group['seats'] += 1
+        group['free'] += pk in free_ids
+
+    fuera_de_cupo, free = 0, 0
+    for g in by_quota.values():
+        q = g['quota']
+        if q.size is not None and q.size < g['seats']:
+            fuera_de_cupo += g['seats'] - q.size
+        available = q.availability()[1]
+        free += g['free'] if available is None else min(g['free'], max(available, 0))
+
+    return {
+        'total': len(seats),
+        'sin_venta': sin_venta,
+        'fuera_de_cupo': fuera_de_cupo,
+        'a_la_venta': len(seats) - sin_venta - fuera_de_cupo,
+        'taken': target.taken_seats().count(),
+        'free': free,
+    }
 
 
 class EventSeatingView(EventPermissionRequiredMixin, TemplateView):
@@ -107,9 +154,7 @@ class EventSeatingView(EventPermissionRequiredMixin, TemplateView):
             dates.append({
                 'se': se,
                 'plan': se.seating_plan,
-                'total': se.seats.count(),
-                'taken': se.taken_seats().count() if se.seating_plan_id else 0,
-                'free': se.free_seats().count() if se.seating_plan_id else 0,
+                'stats': seat_stats(se) if se.seating_plan_id else None,
                 'checked': (str(se.pk) in checked) if checked is not None else se.seating_plan_id in (None, plan and plan.pk),
             })
         targets = [None] if not event.has_subevents else [d['se'] for d in dates if d['checked']]
@@ -139,11 +184,7 @@ class EventSeatingView(EventPermissionRequiredMixin, TemplateView):
             'items': event.items.filter(variations__isnull=True).order_by('position', 'pk'),
             'NEW_PRODUCT': NEW_PRODUCT,
             'errors': kwargs.get('errors', []),
-            'stats': {
-                'total': event.seats.filter(subevent=None).count(),
-                'free': event.free_seats().count() if event.seating_plan_id else 0,
-                'taken': event.taken_seats().count() if event.seating_plan_id else 0,
-            } if not event.has_subevents else None,
+            'stats': seat_stats(event) if not event.has_subevents and event.seating_plan_id else None,
             'salas_url': reverse('plugins:andinaseating:salas', kwargs={'organizer': event.organizer.slug}),
         })
         return ctx
