@@ -250,6 +250,8 @@ el túnel.
    cd AndinaTickets-Cartelera && docker compose -f docker-compose.produccion.yml up -d
    ```
    La primera vez, pretix tarda unos minutos en crear las tablas.
+   El APK de AndinaScan no está en Git: copiarlo con `scp` a `AndinaTickets-Cartelera/descargas/` del servidor. Se
+   baja desde `andinatickets.com.ar/andinascan/`.
 4. Con el `Caddyfile` de arriba, recargar la puerta:
    `docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile`.
 5. Crear el primer administrador:

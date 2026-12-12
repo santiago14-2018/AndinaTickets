@@ -7,11 +7,11 @@
 <div class="andina-barra hidden-print">
     <div class="container">
         <a class="andina-barra-marca" href="{{ django_settings.ANDINA_CARTELERA_URL|default:"/" }}">
-            <img src="{% static "pretixbase/img/pretix-logo.svg" %}" alt="{{ django_settings.PRETIX_INSTANCE_NAME }}" height="34">
+            <img src="{% static "pretixbase/img/pretix-logo.svg" %}?v=andina-v1" alt="{{ django_settings.PRETIX_INSTANCE_NAME }}" height="40">
         </a>
         {% if django_settings.ANDINA_CARTELERA_URL %}
             <a class="andina-barra-cartelera" href="{{ django_settings.ANDINA_CARTELERA_URL }}">Ver todos los eventos</a>
         {% endif %}
     </div>
 </div>
-<link rel="stylesheet" href="{% static "andina_marca/marca.css" %}">
+<link rel="stylesheet" href="{% static "andina_marca/marca.css" %}?v=andina-v1">

@@ -10,6 +10,7 @@ Va acá lo que no puede ser público:
 - configuración del servidor de producción;
 - contratos, precios y comisiones de cada productor;
 - plan de negocios (`PlanDeNegocios.md`);
+- logos tal cual los entrega el diseñador (`marca/v1/`);
 - documentación interna en Word (`documentacion/`: manual de usuario y guía técnica; las
   versiones viejas en `documentacion/anteriores/`). Tiene que abrir en Word 2007.
 

@@ -1,0 +1,1068 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: AndinaTickets\n"
+"Language: es_419\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "English"
+msgstr "Inglés"
+
+msgid "German"
+msgstr "Alemán"
+
+msgid "German (informal)"
+msgstr "Alemán (informal)"
+
+msgid "Arabic"
+msgstr "Árabe"
+
+msgid "Basque"
+msgstr "Vasco"
+
+msgid "Catalan"
+msgstr "Catalán"
+
+msgid "Chinese (simplified)"
+msgstr "Chino (simplificado)"
+
+msgid "Chinese (traditional)"
+msgstr "Chino (tradicional)"
+
+msgid "Czech"
+msgstr "Checo"
+
+msgid "Croatian"
+msgstr "Croata"
+
+msgid "Danish"
+msgstr "Danés"
+
+msgid "Dutch"
+msgstr "Holandés"
+
+msgid "Dutch (informal)"
+msgstr "Holandés (informal)"
+
+msgid "French"
+msgstr "Francés"
+
+msgid "Finnish"
+msgstr "Danés"
+
+msgid "Galician"
+msgstr "Gallego"
+
+msgid "Greek"
+msgstr "Griego"
+
+msgid "Hebrew"
+msgstr "Hebreo"
+
+msgid "Indonesian"
+msgstr "Indonesio"
+
+msgid "Italian"
+msgstr "Italiano"
+
+msgid "Japanese"
+msgstr "Japonés"
+
+msgid "Latvian"
+msgstr "Letón"
+
+msgid "Norwegian Bokmål"
+msgstr "Noruego Bokmål"
+
+msgid "Polish"
+msgstr "Polaco"
+
+msgid "Portuguese (Portugal)"
+msgstr "Portugués (Portugal)"
+
+msgid "Portuguese (Brazil)"
+msgstr "Portugués (Brasil)"
+
+msgid "Romanian"
+msgstr "Rumano"
+
+msgid "Russian"
+msgstr "Ruso"
+
+msgid "Slovak"
+msgstr "Eslovaco"
+
+msgid "Swedish"
+msgstr "Sueco"
+
+msgid "Spanish"
+msgstr "Español"
+
+msgid "Spanish (Latin America)"
+msgstr "Español (Latinoamérica)"
+
+msgid "Turkish"
+msgstr "Turko"
+
+msgid "Ukrainian"
+msgstr "Ucraniano"
+
+msgid ""
+"Full device access (reading and changing orders and gift cards, reading of "
+"products and settings)"
+msgstr ""
+"Acceso completo al dispositivo (lectura y cambio de pedidos y tarjetas de "
+"regalo, lectura de productos y ajustes)"
+
+msgid "pretixSCAN"
+msgstr "pretixSCAN"
+
+msgid "pretixSCAN (kiosk mode, no order sync, no search)"
+msgstr ""
+"pretixSCAN (modo quiosco, sin sincronización de pedidos, sin búsquedas)"
+
+msgid "pretixSCAN (online only, no order sync)"
+msgstr "pretixSCAN (solo en línea, sin sincronización de pedidos)"
+
+msgid "Application name"
+msgstr "Nombre de aplicación"
+
+msgid "Redirection URIs"
+msgstr "URI de redirección"
+
+msgid "Allowed URIs list, space separated"
+msgstr "Lista de URIs permitidas, separadas por espacio"
+
+msgid "Allowed Post Logout URIs list, space separated"
+msgstr ""
+"Lista de URIs después del cierre de sesión permitidas, separadas por "
+"espacios"
+
+msgid "Client ID"
+msgstr "ID de cliente"
+
+msgid "Client secret"
+msgstr "Secreto de cliente"
+
+msgid "Enable webhook"
+msgstr "Habilitar webhooks"
+
+msgid "Target URL"
+msgstr "URL de destino"
+
+msgid "All events (including newly created ones)"
+msgstr "Todos los eventos (incluidos los de nueva creación)"
+
+msgid "Limit to events"
+msgstr "Limitar a eventos"
+
+msgid "Comment"
+msgstr "Comentario"
+
+#, python-brace-format
+msgid "The product \"{}\" is not assigned to a quota."
+msgstr "El producto \"{}\" no está asignado a una cuota."
+
+msgid "One or more items do not belong to this event."
+msgstr "Uno o más artículos no pertenecen a este evento."
+
+msgid "The subevent does not belong to this event."
+msgstr "El sub-evento no pertenece a este evento."
+
+msgid ""
+"Events cannot be created as 'live'. Quotas and payment must be added to the "
+"event before sales can go live."
+msgstr ""
+"Los eventos no pueden ser creados 'en vivo'. Es necesario agregar cuotas y "
+"pagos al evento antes de que las ventas puedan estar 'en vivo'."
+
+#, python-brace-format
+msgid "Meta data property '{name}' does not exist."
+msgstr "La propiedad de metadatos '{name}' no existe."
+
+#, python-brace-format
+msgid "Meta data property '{name}' does not allow value '{value}'."
+msgstr "La propiedad de metadatos '{name}' no permite el valor '{value}'."
+
+#, python-brace-format
+msgid "Unknown plugin: '{name}'."
+msgstr "Plugin desconocido: '{name}'."
+
+#, python-brace-format
+msgid "Restricted plugin: '{name}'."
+msgstr "Plugin restringido: '{name}'."
+
+#, python-brace-format
+msgid "Item meta data property '{name}' does not exist."
+msgstr "La propiedad '{name}' de metadatos del elemento no existe."
+
+msgid "The bundled item must not be the same item as the bundling one."
+msgstr "El artículo agrupado no debe ser el mismo que el del paquete."
+
+msgid "The bundled item must not have bundles on its own."
+msgstr "El artículo agrupado no puede tener grupos en sí mismo."
+
+msgid "Only admission products can currently be personalized."
+msgstr "Actualmente sólo se pueden personalizar los productos de admisión."
+
+msgid ""
+"Gift card products should not be associated with non-zero tax rates since "
+"sales tax will be applied when the gift card is redeemed."
+msgstr ""
+"Las tarjetas de regalo deberán tener asociada una tasa impositiva, dado que "
+"ésta se aplica al canjear la tarjeta."
+
+msgid "Gift card products should not be admission products at the same time."
+msgstr "Las tarjetas de regalo no pueden ser entradas a la misma vez."
+
+msgid ""
+"Updating options via PATCH/PUT is not supported. Please use the dedicated "
+"nested endpoint."
+msgstr ""
+"Actualizando las opciones por medio de PATCH/PUT no está soportado. Por "
+"favor, use el endpoint dedicado para esta finalidad."
+
+msgid "Question cannot depend on a question asked during check-in."
+msgstr ""
+"La pregunta no puede depender de otra pregunta realizada durante el check-"
+"in."
+
+msgid "Circular dependency between questions detected."
+msgstr "Se ha detectado una dependencia circular entre las preguntas."
+
+msgid "This type of question cannot be asked during check-in."
+msgstr "Este tipo de pregunta no se puede preguntar durante el check-in."
+
+msgid "This type of question cannot be shown during check-in."
+msgstr "Este tipo de pregunta no se puede mostrar durante el check-in."
+
+msgid ""
+"A medium with the same identifier and type already exists in your organizer "
+"account."
+msgstr ""
+"Un medio con el mismo identificador y tipo ya existe en tu cuenta de "
+"organizador."
+
+#, python-brace-format
+msgid "\"{input}\" is not a valid choice."
+msgstr "\"{input}\" no es una opción valida."
+
+#, python-brace-format
+msgid "The selected seat \"{seat}\" is not available."
+msgstr "El asiento seleccionado {seat} no está disponible."
+
+#, python-brace-format
+msgid "The product \"{}\" is not available on this date."
+msgstr "El producto \"{}\" no esta disponible en esta fecha."
+
+#, python-brace-format
+msgid ""
+"There is not enough quota available on quota \"{}\" to perform the "
+"operation."
+msgstr ""
+"No hay suficiente cuota disponible en la cuota \"{}\" para realizar esta "
+"operación."
+
+msgid "An account with this email address is already registered."
+msgstr ""
+"Una cuenta con esta dirección de correo electrónico ya está registrada."
+
+msgid ""
+"A gift card with the same secret already exists in your or an affiliated "
+"organizer account."
+msgstr ""
+"Una tarjeta regalo con el mismo secreto ya existe en tu cuenta de "
+"organizador o en otra afiliada."
+
+msgid "This user already has been invited for this team."
+msgstr "Este usuario ya ha sido invitado para este equipo."
+
+msgid "This user already has permissions for this team."
+msgstr "Este usuario ya tiene permisos para este equipo."
+
+msgid ""
+"The specified voucher has already been used the maximum number of times."
+msgstr ""
+"El vale de compra utilizado ya ha sido utilizado el máximo número de veces "
+"permitido."
+
+msgid "Medium connected to other event"
+msgstr "Medio conectado a otro evento"
+
+#, python-brace-format
+msgid ""
+"The application \"{application_name}\" has been authorized to access your "
+"account."
+msgstr ""
+"La aplicación \"{application_name}\" ha sido autorizada para acceder a tu "
+"cuenta."
+
+msgid "You cannot generate an invoice for this order."
+msgstr "No puedes generar una factura para este pedido."
+
+msgid "An invoice for this order already exists."
+msgstr "Ya existe una factura para este pedido."
+
+msgid "One of the selected products is not available in the selected country."
+msgstr ""
+"Uno de los productos seleccionados no esta disponible en el país elegido."
+
+msgid "New order placed"
+msgstr "Se hizo un nuevo pedido"
+
+msgid "New order requires approval"
+msgstr "Nuevo pedido requiere aprobación"
+
+msgid "Order marked as paid"
+msgstr "Pedido marcado como pagado"
+
+msgid "Order canceled"
+msgstr "Pedido cancelado"
+
+msgid "Order reactivated"
+msgstr "Pedido reactivado"
+
+msgid "Order expired"
+msgstr "Pedido caducado"
+
+msgid "Order expiry date changed"
+msgstr "Fecha de caducidad del pedido modificada"
+
+msgid "Order information changed"
+msgstr "Información de pedido modificada"
+
+msgid "Order contact address changed"
+msgstr "Dirección de contacto del pedido modificada"
+
+msgid "Order changed"
+msgstr "Pedido cambiado"
+
+msgid "Refund of payment created"
+msgstr "Orden de devolución de pago creada"
+
+msgid "External refund of payment"
+msgstr "Devolución externa del pago"
+
+msgid "Refund of payment requested by customer"
+msgstr "Devolución del pago solicitada por el cliente"
+
+msgid "Refund of payment completed"
+msgstr "Devolución del pago completada"
+
+msgid "Refund of payment canceled"
+msgstr "Devolución del pago anulada"
+
+msgid "Refund of payment failed"
+msgstr "Devolución fallida del pago"
+
+msgid "Payment confirmed"
+msgstr "Pago confirmado"
+
+msgid "Order approved"
+msgstr "Pedido aprobado"
+
+msgid "Order denied"
+msgstr "Pedido denegado"
+
+msgid "Order deleted"
+msgstr "Pedido eliminado"
+
+msgid "Ticket checked in"
+msgstr "Entrada escaneada"
+
+msgid "Ticket check-in reverted"
+msgstr "El check-in ha sido revertido"
+
+msgid "Event created"
+msgstr "Evento creado"
+
+msgid "Event details changed"
+msgstr "Los detalles del evento han cambiado"
+
+msgid "Event deleted"
+msgstr "Evento eliminado"
+
+msgctxt "subevent"
+msgid "Event series date added"
+msgstr "Fechas de la serie de eventos añadidas"
+
+msgctxt "subevent"
+msgid "Event series date changed"
+msgstr "Fechas de la serie de eventos cambiadas"
+
+msgctxt "subevent"
+msgid "Event series date deleted"
+msgstr "Fechas de la serie de eventos borradas"
+
+msgid "Shop taken live"
+msgstr "Tienda ahora en vivo"
+
+msgid "Shop taken offline"
+msgstr "La tienda ha sido desconectada"
+
+msgid "Test-Mode of shop has been activated"
+msgstr "Modo de pruebas de la tienda ha sido activado"
+
+msgid "Test-Mode of shop has been deactivated"
+msgstr "Modo de pruebas de la tienda ha sido desactivado"
+
+msgid "Waiting list entry added"
+msgstr "Elemento agregado a la lista de espera"
+
+msgid "Waiting list entry changed"
+msgstr "Elemento de la lista de espera cambiado"
+
+msgid "Waiting list entry deleted"
+msgstr "Elemento de la lista de espera eliminado"
+
+msgid "Waiting list entry received voucher"
+msgstr "Las personas en la lista de espera han recibido un vale de compra"
+
+msgid "Customer account created"
+msgstr "Cuenta de cliente creada"
+
+msgid "Customer account changed"
+msgstr "Cuenta de cliente cambiada"
+
+msgid "Customer account anonymized"
+msgstr "Cuenta de cliente anonimizada"
+
+msgid "This field is required."
+msgstr "Este campo es obligatorio."
+
+msgid "Enter a postal code in the format XXX."
+msgstr "Ingresa el código postal en el formato XXXXX."
+
+msgid "Enter a postal code in the format XXXX."
+msgstr "Ingresa un código postal en el formato XXXXX."
+
+#, python-brace-format
+msgid "{system} User"
+msgstr "{system} Usuario"
+
+msgid "Email"
+msgstr "Correo electrónico"
+
+msgid "Password"
+msgstr "Contraseña"
+
+msgid "Your password must contain both numeric and alphabetic characters."
+msgstr "Su contraseña debe contener caracteres alfanuméricos."
+
+msgid "Online shop"
+msgstr "Tienda en línea"
+
+msgid "API"
+msgstr "API"
+
+msgid ""
+"API sales channels come with no built-in functionality, but may be used for "
+"custom integrations."
+msgstr ""
+"Los canales de venta de API no tiene ninguna funcionalidad incorporada pero "
+"se podrían usar para las integraciones personalizadas."
+
+#, python-brace-format
+msgid "<a {a_name_attr}>powered by {name}</a> <a {a_attr}>based on pretix</a>"
+msgstr ""
+"<a {a_name_attr}>impulsado por {name}</a> <a {a_attr}>basado en pretix</a>"
+
+#, python-brace-format
+msgid "<a {a_attr}>powered by {name} based on pretix</a>"
+msgstr "impulsado por {name} basado en <a {a_attr}>pretix</a>"
+
+#, python-format
+msgid "<a %(a_attr)s>ticketing powered by pretix</a>"
+msgstr "<a %(a_attr)s>Gestión de entradas impulsada por pretix</a>"
+
+msgid "source code"
+msgstr "Código fuente"
+
+#, python-brace-format
+msgid "Configuration option \"{name}\" is missing."
+msgstr "La opción de configuración \"{name}\" falta."
+
+#, python-brace-format
+msgid "Unable to retrieve configuration from \"{url}\". Error message: \"{error}\"."
+msgstr ""
+"No se puede recuperar la configuración de \"{url}\". Mensaje de error: "
+"\"{error}\"."
+
+#, python-brace-format
+msgid "Incompatible SSO provider: \"{error}\"."
+msgstr "Proveedor SSO incompatible: \"{error}\"."
+
+#, python-brace-format
+msgid "You are not requesting \"{scope}\"."
+msgstr "No estas solicitando \"{scope}\"."
+
+#, python-brace-format
+msgid "Login was not successful. Error message: \"{error}\"."
+msgstr "El inicio de sesión no tuvo éxito. Mensaje de error: \"{error}\"."
+
+msgid ""
+"The email address on this account is not yet verified. Please first confirm "
+"the email address in your customer account."
+msgstr ""
+"La dirección de correo electrónico de esta cuenta aún no se ha verificado. "
+"Primero verifique la dirección de correo electrónico en su cuenta de "
+"cliente."
+
+msgid "Questions"
+msgstr "Preguntas"
+
+msgid "Order code"
+msgstr "Código del pedido"
+
+msgid "Order total"
+msgstr "Total del pedido"
+
+msgid "Product ID"
+msgstr "ID Producto"
+
+msgid "Event name"
+msgstr "Nombre del evento"
+
+msgid "Event start date"
+msgstr "Fecha de inicio del evento"
+
+msgid "Event end date"
+msgstr "Fecha de finalización del evento"
+
+msgid "Order locale"
+msgstr "Idioma del pedido"
+
+msgid "Default"
+msgstr "Por defecto"
+
+msgid "Simple with logo"
+msgstr "Simple con logo"
+
+msgid "Export format"
+msgstr "Formato de exportación"
+
+msgid "Excel (.xlsx)"
+msgstr "Excel (.xlsx)"
+
+msgid "CSV (with commas)"
+msgstr "CSV (separado por comas)"
+
+msgid "CSV (Excel-style)"
+msgstr "CSV (estilo Excel)"
+
+msgid "CSV (with semicolons)"
+msgstr "CSV (con punto y coma)"
+
+msgid "Combined Excel (.xlsx)"
+msgstr "Excel combinado (.xlsx)"
+
+msgid "Question answer file uploads"
+msgstr "Subida de archivo de preguntas y respuestas"
+
+msgctxt "export_category"
+msgid "Order data"
+msgstr "Datos del pedido"
+
+msgid ""
+"Download a ZIP file including all files that have been uploaded by your "
+"customers while creating an order."
+msgstr ""
+"Descargue un archivo ZIP que incluya todos los archivos que sus clientes "
+"cargaron al crear un pedido."
+
+msgctxt "subevent"
+msgid "Date"
+msgstr "Fecha"
+
+msgctxt "subevent"
+msgid "All dates"
+msgstr "Todas las fechas"
+
+msgid "Customer accounts"
+msgstr "Cuentas de clientes"
+
+msgctxt "export_category"
+msgid "Customer accounts"
+msgstr "Cuentas de clientes"
+
+msgid "Download a spreadsheet of all currently registered customer accounts."
+msgstr ""
+"Descargue una hoja de cálculo de todas las cuentas de clientes registradas "
+"actualmente."
+
+msgid "Customer ID"
+msgstr "ID de cliente"
+
+msgid "SSO provider"
+msgstr "Proveedor SSO"
+
+msgid "External identifier"
+msgstr "Identificador externo"
+
+msgid "Phone number"
+msgstr "Número de teléfono"
+
+msgid "Full name"
+msgstr "Nombre completo"
+
+msgid "Name"
+msgstr "Nombre"
+
+msgid "Account active"
+msgstr "Cuenta activa"
+
+msgid "Verified email address"
+msgstr "Correo electrónico verificado"
+
+msgid "Last login"
+msgstr "Último acceso"
+
+msgid "Registration date"
+msgstr "Fecha de registro"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Notes"
+msgstr "Notas"
+
+msgid "Yes"
+msgstr "Si"
+
+msgid "No"
+msgstr "No"
+
+msgctxt "export_category"
+msgid "Invoices"
+msgstr "Facturas"
+
+msgid ""
+"Download invoices in a format that can be used by the dekodi NREI conversion"
+" software."
+msgstr ""
+"Descargue facturas en un formato que pueda utilizar el software de "
+"conversión dekodi NREI."
+
+#, python-brace-format
+msgid "Event ticket {event}-{code}"
+msgstr "Entrada para el evento {event}-{code}"
+
+msgid "Date range"
+msgstr "Intervalo de fechas"
+
+msgid ""
+"Only include invoices issued in this time frame. Note that the invoice date "
+"does not always correspond to the order or payment date."
+msgstr ""
+"Incluya únicamente las facturas emitidas en este período de tiempo. Tenga en"
+" cuenta que la fecha de la factura no siempre se corresponde con la fecha "
+"del pedido o del pago."
+
+msgid "Event data"
+msgstr "Datos del evento"
+
+msgctxt "export_category"
+msgid "Event data"
+msgstr "Datos del evento"
+
+msgid ""
+"Download a spreadsheet with information on all events in this organizer "
+"account."
+msgstr ""
+"Descarga una hoja de cálculo con información sobre todos los eventos en esta"
+" cuenta de organizador."
+
+msgid "Short form"
+msgstr "Forma corta"
+
+msgid "Shop is live"
+msgstr "La tienda esta disponible"
+
+msgid "Event currency"
+msgstr "Moneda del evento"
+
+msgid "Timezone"
+msgstr "Zona horaria"
+
+msgid "Event start time"
+msgstr "Hora de inicio del evento"
+
+msgid "Event end time"
+msgstr "Hora de finalización del evento"
+
+msgid "Admission time"
+msgstr "Hora de admisión"
+
+msgid "Start of presale"
+msgstr "Inicio de la preventa"
+
+msgid "End of presale"
+msgstr "Finalización de la preventa"
+
+msgid "Location"
+msgstr "Ubicación"
+
+msgid "Latitude"
+msgstr "Latitud"
+
+msgid "Longitude"
+msgstr "Longitud"
+
+msgid "Internal comment"
+msgstr "Comentario interno"
+
+msgid "Payment provider"
+msgstr "Proveedor de pago"
+
+msgid "All payment providers"
+msgstr "Todos los proveedores de pago"
+
+msgid ""
+"Only include invoices for orders that have at least one payment attempt with"
+" this payment provider. Note that this might include some invoices of orders"
+" which in the end have been fully or partially paid with a different "
+"provider."
+msgstr ""
+"Incluya únicamente facturas de pedidos que tengan al menos un intento de "
+"pago con este proveedor de pago. Tenga en cuenta que esto puede incluir "
+"algunas facturas de pedidos que finalmente han sido pagados total o "
+"parcialmente con un proveedor diferente."
+
+msgid "All invoices"
+msgstr "Todas las facturas"
+
+msgid ""
+"Download all invoices created by the system as a ZIP file of PDF files."
+msgstr ""
+"Descargue todas las facturas creadas por el sistema en un archivo ZIP de "
+"archivos PDF."
+
+msgid "Invoice data"
+msgstr "Datos de facturación"
+
+msgid ""
+"Download a spreadsheet with the data of all invoices created by the system. "
+"The spreadsheet includes two sheets, one with a line for every invoice, and "
+"one with a line for every position of every invoice."
+msgstr ""
+"Descarga una hoja de cálculo con los datos de todas las facturas creadas por"
+" el sistema. La hoja de cálculo incluye dos hojas, una con una línea para "
+"cada factura y otra con una línea para cada posición de cada factura."
+
+msgid "Invoices"
+msgstr "Facturas"
+
+msgid "Invoice lines"
+msgstr "Lineas de la factura"
+
+msgid "Invoice number"
+msgstr "Número de factura"
+
+msgid "Date"
+msgstr "Fecha"
+
+msgid "Email address"
+msgstr "Correo electrónico"
+
+msgid "Invoice type"
+msgstr "Tipo de factura"
+
+msgid "Cancellation of"
+msgstr "Cancelación de"
+
+msgid "Invoice sender:"
+msgstr "Remitente de la factura:"
+
+msgid "Address"
+msgstr "Dirección"
+
+msgid "ZIP code"
+msgstr "Código postal"
+
+msgid "City"
+msgstr "Ciudad"
+
+msgctxt "address"
+msgid "State"
+msgstr "Estado"
+
+msgid "Country"
+msgstr "País"
+
+msgid "Tax ID"
+msgstr "NIF"
+
+msgid "VAT ID"
+msgstr "Identificador IVA"
+
+msgid "Invoice recipient:"
+msgstr "Destinatario de la factura:"
+
+msgid "Company"
+msgstr "Empresa"
+
+msgid "Street address"
+msgstr "Dirección"
+
+msgid "Beneficiary"
+msgstr "Beneficiario"
+
+msgid "Internal reference"
+msgstr "Referencia interna"
+
+msgid "Reverse charge"
+msgstr "Inversión impositiva"
+
+msgid "Shown foreign currency"
+msgstr "Moneda extranjera mostrada"
+
+msgid "Foreign currency rate"
+msgstr "Tasa de moneda extranjera"
+
+msgid "Total value (with taxes)"
+msgstr "Valor total (con impuestos)"
+
+msgid "Total value (without taxes)"
+msgstr "Valor total (sin impuestos)"
+
+msgid "Payment matching IDs"
+msgstr "IDs de pagos coincidentes"
+
+msgid "Payment providers"
+msgstr "Proveedores de pago"
+
+msgid "Cancellation"
+msgstr "Cancelación"
+
+msgid "Invoice"
+msgstr "Factura"
+
+msgid "Line number"
+msgstr "Número de línea"
+
+msgid "Description"
+msgstr "Descripción"
+
+msgid "Gross price"
+msgstr "Precio bruto"
+
+msgid "Net price"
+msgstr "Precio neto"
+
+msgid "Tax value"
+msgstr "Impuestos"
+
+msgid "Tax rate"
+msgstr "Tasas"
+
+msgid "Tax name"
+msgstr "Nombre del impuesto"
+
+msgid "Product data"
+msgstr "Datos del producto"
+
+msgctxt "export_category"
+msgid "Product data"
+msgstr "Datos del producto"
+
+msgid "Download a spreadsheet with details about all products and variations."
+msgstr ""
+"Descargue una hoja de cálculo con detalles sobre todos los productos y "
+"variaciones."
+
+msgid "Variation ID"
+msgstr "ID Variación"
+
+msgid "Product category"
+msgstr "Categoría de productos"
+
+msgid "Internal name"
+msgstr "Nombre interno"
+
+msgid "Item name"
+msgstr "Nombre del artículo"
+
+msgid "Variation"
+msgstr "Variacion"
+
+msgid "Active"
+msgstr "Activo"
+
+msgid "Sales channels"
+msgstr "Canales de venta"
+
+msgid "Default price"
+msgstr "Precio predefinido"
+
+msgid "Free price input"
+msgstr "Entrada de precio gratuita"
+
+msgid "Sales tax"
+msgstr "Impuesto de ventas"
+
+msgid "Is an admission ticket"
+msgstr "Es una entrada"
+
+msgid "Personalized ticket"
+msgstr "Entrada personalizada"
+
+msgid "Generate tickets"
+msgstr "Generar entradas"
+
+msgid "Waiting list"
+msgstr "Lista de espera"
+
+msgid "Available from"
+msgstr "Disponible a partir de"
+
+msgid "Available until"
+msgstr "Disponible hasta"
+
+msgid "This product can only be bought using a voucher."
+msgstr "Este producto solo se puede comprar empleando un vale de compra."
+
+msgid ""
+"This product will only be shown if a voucher matching the product is "
+"redeemed."
+msgstr ""
+"Este producto sólo se mostrará si se canjea por un vale de compra que "
+"coincida con el producto."
+
+msgid "Buying this product requires approval"
+msgstr "Para comprar este producto se requiere aprobación"
+
+msgid "Only sell this product as part of a bundle"
+msgstr "Solo vender este producto como parte de un paquete"
+
+msgid "Allow product to be canceled or changed"
+msgstr "Permitir que el producto sea cancelados o cambiados"
+
+msgid "Minimum amount per order"
+msgstr "Cantidad mínima por pedido"
+
+msgid "Maximum amount per order"
+msgstr "Cantidad máxima por pedido"
+
+msgid "Requires special attention"
+msgstr "Requiere una atención especial"
+
+msgid "Check-in text"
+msgstr "Texto de check-in"
+
+msgid "Original price"
+msgstr "Precio original"
+
+msgid "This product is a gift card"
+msgstr "Este producto es una tarjeta regalo"
+
+msgid "Require a valid membership"
+msgstr "Requiere una suscripción valida"
+
+msgid "Hide without a valid membership"
+msgstr "Ocultar sin una suscripción valida"
+
+msgid "Order data"
+msgstr "Datos del pedido"
+
+msgid ""
+"Download a structured JSON representation of all orders. This might be "
+"useful for the import in third-party systems."
+msgstr ""
+"Descargue una representación JSON estructurada de todos los pedidos. Esto "
+"podría ser útil para la importación en sistemas de terceros."
+
+msgid "Email addresses (text file)"
+msgstr "Correo electrónico (archivo de texto)"
+
+msgid ""
+"Download a text file with all email addresses collected either from buyers "
+"or from ticket holders."
+msgstr ""
+"Descargue un archivo de texto con todas las direcciones de correo "
+"electrónico recopiladas de los compradores o de los poseedores de entradas."
+
+msgid "Filter by status"
+msgstr "Filtrar por estado"
+
+msgid ""
+"Download a spreadsheet of all orders. The spreadsheet will include three "
+"sheets, one with a line for every order, one with a line for every order "
+"position, and one with a line for every additional fee charged in an order."
+msgstr ""
+"Descargue una hoja de cálculo de todos los pedidos. La hoja de cálculo "
+"incluirá tres hojas, una con una línea para cada pedido, otra con una línea "
+"para cada posición del pedido y otra con una línea para cada tarifa "
+"adicional cobrada en un pedido."
+
+msgid "Orders"
+msgstr "Órdenes"
+
+msgid "Order positions"
+msgstr "Posiciones del pedido"
+
+msgid "Order fees"
+msgstr "Impuestos del pedido"
+
+msgid "Only paid orders"
+msgstr "Sólo los pedidos pagados"
+
+msgid "Include payment amounts"
+msgstr "Incluir los importes de pago"
+
+msgid "Show multiple choice answers grouped in one column"
+msgstr "Mostrar respuestas de múltiples opciones en una columna"
+
+msgid "Only include orders created within this date range."
+msgstr "Incluya solo los pedidos creados dentro de este intervalo de fechas."
+
+msgid "Event date"
+msgstr "Fecha evento"
+
+msgid ""
+"Only include orders including at least one ticket for a date in this range. "
+"Will also include other dates in case of mixed orders!"
+msgstr ""
+"Incluya únicamente pedidos que incluyan al menos una entrada para una fecha "
+"en este rango. ¡También incluirá otras fechas en caso de pedidos mixtos!"
+
+msgid "Event slug"
+msgstr "Slug del evento"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Order date"
+msgstr "Fecha del pedido"
+
+msgid "Order time"
+msgstr "Hora del pedido"
+
+msgid "Custom address field"
+msgstr "Campo de dirección personalizado"
+
+msgid "Date of last payment"
+msgstr "Fecha del último pago"
+
+msgid "Fees"
+msgstr "Tasas"
+
+#, python-brace-format
+msgid "Gross at {rate} % tax"
+msgstr "Impuesto bruto {rate}%"
+
+#, python-brace-format
+msgid "Net at {rate} % tax"
+msgstr "Impuesto Neto {rate}%"
+
+#, python-brace-format
+msgid "Tax value at {rate} % tax"
+msgstr "Valor de los impuestos {rate}%"
+
+msgid "Invoice numbers"
+msgstr "Números de factura"
+
+msgid "Sales channel"
+msgstr "Canal de venta"

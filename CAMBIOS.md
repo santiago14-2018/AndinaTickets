@@ -22,10 +22,28 @@ Regla: cada cambio nuevo suma un renglón acá, en la misma entrega (commit) que
 
 ---
 
+## 2026-12-12
+
+- [PROPIO] **Logo v1** (ticket con el volcán Llullaillaco, del diseñador) en lugar del ícono provisorio de cerros.
+  Los SVG originales en `andina_marca/logo/v1/` y el zip en `privado/marca/v1/`. `generar_marca.py` ahora
+  parte de esos dibujos y arma también las variantes que no vinieron: compacta (barras), apilada (boletos PDF),
+  en negativo, a una tinta y la imagen para redes. Se ve en la barra de la tienda, el ingreso, el panel, las
+  páginas de error, la pestaña, el ícono del celular y los boletos con el elemento "logo". El ícono para iPhone
+  ya no sale con las esquinas negras.
+- [PRETIX] Plantillas `pretixcontrol/base.html`, `auth/base.html`, `pretixpresale/base.html`, `error.html` y
+  `webcheckin/index.html`: la versión de los íconos pasa de `?v=andina` a `?v=andina-v1`, para que los
+  navegadores no sigan mostrando los anteriores.
+- [PROPIO] Español latinoamericano (`andina_marca/locale/es_419/`, lo arma `generar_textos.py`): el pie decía
+  "basedo en pretix". Pretix tradujo ahí solo 303 frases de 6419, varias mal, que tapaban a las del español
+  general; ahora usa las del español general. Afectaba a los navegadores en "Español (Latinoamérica)".
+- [PROPIO] `INSTALAR.md`: en producción, copiar el APK de AndinaScan a la cartelera (`/andinascan/`).
+
 ## 2026-12-11
 
 - [PROPIO] `docker-compose.dev.yml`: Mailpit publica también su SMTP en `127.0.0.1:1026`, para que
   Liquidaciones (otro compose) mande ahí los correos del portal de productores en la PC.
+- [PROPIO] `andina_marca/LEEME.md`: cuando cambie el logo, qué íconos copiar a la cartelera y a Liquidaciones
+  (que ahora también tienen `favicon.ico` y `apple-touch-icon.png`).
 - [PROPIO] Plan de butacas (`andinaseating/event_views.py`, `event.html`): los números de arriba cuentan lo que
   la tienda puede vender. Antes, "Reyes en enero" decía 300 libres y la tienda vende 150. Ahora muestra butacas
   en la sala, a la venta, vendidas y libres, y una nota cuando no coinciden: butacas sin producto (o con un

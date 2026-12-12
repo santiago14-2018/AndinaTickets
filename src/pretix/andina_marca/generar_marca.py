@@ -1,183 +1,192 @@
 """
 AndinaTickets: genera los íconos y logos de la marca que reemplazan a los de pretix.
 
-Los archivos salen en andina_marca/static/ con los mismos nombres que usa pretix
-(por ejemplo pretixbase/img/favicon.ico): Django busca primero en esa carpeta, así que
-se muestran los nuestros sin tocar los originales.
+Parte de los dibujos del diseñador, guardados tal cual en logo/v1/ (versión 1, 12/12/2026: ticket
+con el volcán Llullaillaco). Los archivos salen en andina_marca/static/ con los mismos nombres que
+usa pretix (por ejemplo pretixbase/img/favicon.ico): Django busca primero en esa carpeta, así que se
+muestran los nuestros sin tocar los originales.
 
-El ícono es PROVISORIO (montañas blancas sobre violeta) hasta que esté el logo.
-Para cambiar colores o nombre, editar las constantes de abajo y volver a correr (desde la carpeta
-del repositorio; usa un contenedor descartable con Pillow, fontTools y uharfbuzz):
+Para cambiar de versión: poner los SVG nuevos en logo/v2/, cambiar VERSION y volver a correr (desde la
+carpeta del repositorio; usa un contenedor descartable con Pillow y resvg):
 
     MSYS_NO_PATHCONV=1 docker run --rm -v "$PWD/src/pretix/andina_marca:/marca" python:3.13-slim \
-        sh -c "pip install -q pillow fonttools uharfbuzz && python /marca/generar_marca.py"
+        sh -c "pip install -q pillow resvg-py && python /marca/generar_marca.py"
 
-En los SVG el nombre va convertido en dibujo (curvas), así se ve con la letra de la marca aunque
-la computadora no la tenga instalada.
+Variantes que no vinieron en la entrega y se arman acá con las mismas curvas (conviene que el
+diseñador las revise): compacta (texto más grande, para las barras, donde en el horizontal "TICKETS"
+no se lee), apilada (boletos PDF), en negativo (fondos oscuros) y a una tinta.
 """
+import io
 import os
+import re
 
-import uharfbuzz as hb
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.pens.transformPen import TransformPen
-from fontTools.ttLib import TTFont
-from PIL import Image, ImageDraw, ImageFont
+import resvg_py
+from PIL import Image, ImageDraw
 
-NOMBRE = 'AndinaTickets'
-VIOLETA = '#5b2a73'
-VIOLETA_OSCURO = '#3e1b4f'
+VERSION = 'v1'
+VIOLETA = '#5B2A73'
+VIOLETA_OSCURO = '#3E1B4F'
 BLANCO = '#ffffff'
 AVISO = '#e8870e'  # punto naranja del ícono de desarrollo
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(AQUI, 'static')
-# Letra de la marca (Bricolage Grotesque, licencia OFL), versión fija ExtraBold.
-LETRA = os.path.join(STATIC, 'fonts', 'bricolage', 'BricolageGrotesque-ExtraBold.ttf')
-ESPACIADO = -0.02  # en "em", como el nombre en la cartelera
-
-# Dibujo en una grilla de 100 x 100: cuadrado redondeado y dos cerros.
-RADIO = 22
-CERROS = [(14, 74), (41, 29), (56, 52), (66, 39), (87, 74)]
+LOGO = os.path.join(AQUI, 'logo', VERSION)
 
 
-def ruta(*partes):
-    p = os.path.join(STATIC, *partes)
+def leer(nombre):
+    with open(os.path.join(LOGO, nombre), encoding='utf-8') as f:
+        return f.read()
+
+
+def ruta(nombre):
+    p = os.path.join(STATIC, *nombre.split('/'))
     os.makedirs(os.path.dirname(p), exist_ok=True)
     return p
 
 
-# ---------- SVG ----------
-
-def svg_cerros(color):
-    puntos = ' '.join('{},{}'.format(x, y) for x, y in CERROS)
-    return '<polygon points="{}" fill="{}"/>'.format(puntos, color)
-
-
-def svg_icono(fondo, cerros):
-    caja = '<rect width="100" height="100" rx="{}" fill="{}"/>'.format(RADIO, fondo) if fondo else ''
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'
-            '{}{}</svg>\n'.format(caja, svg_cerros(cerros)))
-
-
-def svg_texto(texto, x, linea_base, tam):
-    """Devuelve (curvas SVG del texto, ancho) con la letra de la marca, con su interletrado."""
-    with open(LETRA, 'rb') as f:
-        datos = f.read()
-    fuente = TTFont(LETRA)
-    glifos = fuente.getGlyphSet()
-    upm = fuente['head'].unitsPerEm
-    buf = hb.Buffer()
-    buf.add_str(texto)
-    buf.guess_segment_properties()
-    hb.shape(hb.Font(hb.Face(datos)), buf, {'kern': True, 'liga': True})
-    escala = tam / upm
-    nombres = fuente.getGlyphOrder()
-    caminos = []
-    avance = 0
-    for info, pos in zip(buf.glyph_infos, buf.glyph_positions):
-        pen = SVGPathPen(glifos, ntos=lambda v: ("%.2f" % v).rstrip("0").rstrip("."))
-        # Las letras tienen el eje Y hacia arriba; el SVG, hacia abajo.
-        t = (escala, 0, 0, -escala, x + (avance + pos.x_offset) * escala, linea_base - pos.y_offset * escala)
-        glifos[nombres[info.codepoint]].draw(TransformPen(pen, t))
-        caminos.append(pen.getCommands())
-        avance += pos.x_advance + ESPACIADO * upm
-    ancho = (avance - ESPACIADO * upm) * escala
-    return ' '.join(c for c in caminos if c), ancho
-
-
-def svg_logo(color_texto, fondo_icono, cerros):
-    curvas, ancho = svg_texto(NOMBRE, 118, 70, 54)
-    return (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 100">'
-        '<title>{nombre}</title>'
-        '<rect width="100" height="100" rx="{radio}" fill="{fondo}"/>{cerros}'
-        '<path d="{curvas}" fill="{texto}"/>'
-        '</svg>\n'
-    ).format(w=int(118 + ancho + 4), nombre=NOMBRE, radio=RADIO, fondo=fondo_icono,
-             cerros=svg_cerros(cerros), curvas=curvas, texto=color_texto)
-
-
 def escribir(nombre, contenido):
-    with open(ruta(*nombre.split('/')), 'w', encoding='utf-8') as f:
-        f.write(contenido)
+    with open(ruta(nombre), 'w', encoding='utf-8', newline='\n') as f:
+        f.write(contenido.strip() + '\n')
+
+
+# ---------- Piezas de la entrega ----------
+
+def dibujo(svg):
+    """Lo de adentro de un SVG, sin su <title>."""
+    return re.search(r'<svg[^>]*>(?:<title>.*?</title>)?(.*)</svg>', svg, re.DOTALL).group(1)
+
+
+ICONO = leer('Andina-icono-app.svg')               # cuadrado de 100 x 100, esquinas redondeadas
+HORIZONTAL = leer('Andina-logo-horizontal.svg')
+TICKET = dibujo(leer('Andina-isotipo.svg'))        # 240 x 160; el ticket ocupa de 8 a 232 y de 8 a 152
+TEXTO = HORIZONTAL.rsplit('</g>', 1)[1].replace('</svg>', '')   # "ANDINA" y "TICKETS", en curvas
+TEXTO_X, TEXTO_ANCHO, TEXTO_CENTRO_Y, TEXTO_ALTO = 274.97, 267.6, 79.2, 64.3
+# El ticket blanco del ícono de app, en la grilla de 240 x 160: es la versión para fondos oscuros.
+TICKET_BLANCO = re.search(r'(<defs>.*?</defs>)', ICONO, re.DOTALL).group(1) + \
+    re.search(r'<g transform="[^"]*">(.*)</g></svg>', ICONO, re.DOTALL).group(1)
+FORMA_TICKET = re.search(r'<clipPath id="ti"><path d="([^"]+)"', ICONO).group(1)
+VOLCAN, NIEVE = re.findall(r'<path d="([^"]+)" fill="#(?:3E1B4F|fff)"/>', TICKET_BLANCO)
+# En negativo el volcán va en el violeta claro: con el oscuro se funde con el fondo de la barra del panel.
+NEGATIVO = TICKET_BLANCO.replace(VIOLETA_OSCURO, VIOLETA)
+
+
+def svg(caja, contenido, titulo='AndinaTickets'):
+    ancho, alto = caja.split()[2:]
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="{}" height="{}" viewBox="{}" role="img">'
+            '<title>{}</title>{}</svg>').format(ancho, alto, caja, titulo, contenido)
+
+
+def texto(escala, x, centro_y, color=None):
+    curvas = re.sub(r'fill="#[0-9A-Fa-f]+"', 'fill="{}"'.format(color), TEXTO) if color else TEXTO
+    return '<g transform="translate({:.2f} {:.2f}) scale({})">{}</g>'.format(
+        x - TEXTO_X * escala, centro_y - TEXTO_CENTRO_Y * escala, escala, curvas)
+
+
+def compacto(ticket=TICKET, color=None):
+    """Ticket y nombre del mismo alto, para las barras (se lee desde unos 36 px de alto)."""
+    escala, x = 1.7, 262
+    return svg('8 8 {:.0f} 144'.format(x + TEXTO_ANCHO * escala - 6), ticket + texto(escala, x, 80, color))
+
+
+def apilado(ticket=TICKET, color=None):
+    """Ticket arriba y nombre abajo, con las proporciones de la imagen "powered by pretix" (1024 x 629):
+    así ocupa el mismo lugar en los boletos ya diseñados."""
+    ancho, alto = 1024, 629
+    k = 2.5                              # ticket
+    e = 3.1                              # texto
+    sup = '<g transform="translate({:.2f} {:.2f}) scale({})">{}</g>'.format(ancho / 2 - 120 * k, -8 * k, k, ticket)
+    inf = texto(e, (ancho - TEXTO_ANCHO * e) / 2, alto - TEXTO_ALTO * e / 2, color)
+    return svg('0 0 {} {}'.format(ancho, alto), sup + inf)
+
+
+def una_tinta(color):
+    """Ticket macizo con el perfil del volcán y la nieve calados: para lo que admite un solo color."""
+    return svg('8 -32 224 224', (
+        '<mask id="m"><path d="{t}" fill="#fff"/><path d="{v}" fill="none" stroke="#000" stroke-width="9"/>'
+        '<path d="{n}" fill="#000" stroke="#000" stroke-width="3"/></mask>'
+        '<rect x="0" y="0" width="240" height="160" fill="{c}" mask="url(#m)"/>').format(
+            t=FORMA_TICKET, v=VOLCAN, n=NIEVE, c=color))
+
+
+def ticket_mini():
+    """Para la barra oscura del panel: todo en blanco, con el volcán más tenue."""
+    return svg('8 8 224 144', (
+        '<defs><clipPath id="ti"><path d="{t}"/></clipPath></defs><g clip-path="url(#ti)">'
+        '<path fill-rule="evenodd" d="M0 0H240V160H0Z {v}" fill="#fff"/><path d="{v}" fill="#fff" fill-opacity="0.35"/>'
+        '<path d="{n}" fill="#fff"/></g>').format(t=FORMA_TICKET, v=VOLCAN, n=NIEVE))
 
 
 # ---------- PNG / ICO ----------
 
-def png_icono(tam, aviso=False):
-    """Ícono cuadrado; se dibuja 8 veces más grande y se achica para suavizar bordes."""
-    g = tam * 8
-    k = g / 100
-    img = Image.new('RGBA', (g, g), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    d.rounded_rectangle([0, 0, g - 1, g - 1], radius=RADIO * k, fill=VIOLETA)
-    d.polygon([(x * k, y * k) for x, y in CERROS], fill=BLANCO)
+def dibujar(contenido, ancho=None, alto=None):
+    datos = resvg_py.svg_to_bytes(svg_string=contenido, width=ancho, height=alto)
+    return Image.open(io.BytesIO(bytes(datos))).convert('RGBA')
+
+
+def icono(tam, aviso=False, lleno=False):
+    """Ícono cuadrado. ``lleno``: sin esquinas redondeadas, para el celular (iPhone y Android las
+    recortan ellos; si vienen transparentes, iPhone las pinta de negro)."""
+    dib = ICONO.replace('rx="22"', 'rx="0"') if lleno else ICONO
+    img = dibujar(dib, tam * 4, tam * 4)
     if aviso:
-        r = 17 * k
-        d.ellipse([g - 2 * r - 2 * k, g - 2 * r - 2 * k, g - 2 * k, g - 2 * k], fill=AVISO, outline=BLANCO,
-                  width=int(4 * k))
+        d, g = ImageDraw.Draw(img), tam * 4
+        r = int(g * 0.17)
+        d.ellipse([g - 2 * r, g - 2 * r, g - 1, g - 1], fill=AVISO, outline=BLANCO, width=max(int(g * 0.04), 1))
     return img.resize((tam, tam), Image.LANCZOS)
-
-
-def png_logo(color_texto, ancho=1024, alto=629):
-    """Ícono arriba y nombre abajo, para los boletos en PDF (en lugar de "powered by pretix").
-    Mismas proporciones que la imagen de pretix, así ocupa el mismo lugar en los diseños ya hechos."""
-    g = 2
-    W, H = ancho * g, alto * g
-    img = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    lado = int(H * 0.62)
-    x0 = (W - lado) // 2
-    k = lado / 100
-    d.rounded_rectangle([x0, 0, x0 + lado - 1, lado - 1], radius=RADIO * k, fill=VIOLETA)
-    d.polygon([(x0 + x * k, y * k) for x, y in CERROS], fill=BLANCO)
-    tam = int(H * 0.27)
-    letra = ImageFont.truetype(LETRA, tam)
-    while d.textlength(NOMBRE, font=letra) > W * 0.98:
-        tam -= 4
-        letra = ImageFont.truetype(LETRA, tam)
-    caja = d.textbbox((0, 0), NOMBRE, font=letra)
-    x = (W - (caja[2] - caja[0])) / 2 - caja[0]
-    y = H - (caja[3] - caja[1]) - caja[1] - H * 0.02
-    d.text((x, y), NOMBRE, font=letra, fill=color_texto)
-    return img.resize((ancho, alto), Image.LANCZOS)
 
 
 def guardar_ico(nombre, aviso=False):
     tams = [16, 32, 48, 64]
-    imgs = [png_icono(t, aviso) for t in tams]
-    imgs[-1].save(ruta(*nombre.split('/')), format='ICO', sizes=[(t, t) for t in tams], append_images=imgs[:-1])
+    imgs = [icono(t, aviso) for t in tams]
+    imgs[-1].save(ruta(nombre), format='ICO', sizes=[(t, t) for t in tams], append_images=imgs[:-1])
+
+
+def imagen_redes():
+    """1200 x 630, la que muestran WhatsApp y las redes al compartir un enlace sin imagen propia."""
+    img = Image.new('RGBA', (1200, 630), '#F3EEF6')
+    logo = dibujar(HORIZONTAL, ancho=900)
+    img.alpha_composite(logo, ((1200 - logo.width) // 2, (630 - logo.height) // 2))
+    return img.convert('RGB')
 
 
 def main():
+    blanco = compacto(NEGATIVO, BLANCO)
     # Logos e íconos que usan las plantillas de pretix.
-    escribir('pretixbase/img/pretix-icon.svg', svg_icono(VIOLETA, BLANCO))
-    escribir('pretixbase/img/pretix-icon-white-on-purple.svg', svg_icono(VIOLETA, BLANCO))
-    escribir('pretixbase/img/pretix-icon-white-mini.svg', svg_icono(None, BLANCO))
-    escribir('pretixbase/img/pretix-logo.svg', svg_logo(VIOLETA, VIOLETA, BLANCO))
-    escribir('pretixbase/img/pretix-logo-white.svg', svg_logo(BLANCO, BLANCO, VIOLETA))
-    escribir('pretixbase/img/icons/mstile.svg', svg_icono(None, '#000000'))
-    escribir('pretixbase/img/icons/safari-pinned-tab.svg', svg_icono(None, '#000000'))
+    escribir('pretixbase/img/pretix-icon.svg', ICONO)
+    escribir('pretixbase/img/pretix-icon-white-on-purple.svg', ICONO)
+    escribir('pretixbase/img/pretix-icon-white-mini.svg', ticket_mini())
+    escribir('pretixbase/img/pretix-logo.svg', compacto())
+    escribir('pretixbase/img/pretix-logo-white.svg', blanco)
+    escribir('pretixbase/img/icons/mstile.svg', una_tinta('#000000'))
+    escribir('pretixbase/img/icons/safari-pinned-tab.svg', una_tinta('#000000'))
 
     # Pestaña del navegador (favicon). El "debug" lleva un punto naranja: se usa en desarrollo.
     guardar_ico('pretixbase/img/favicon.ico')
     guardar_ico('pretixbase/img/icons/favicon.ico')
     guardar_ico('pretixbase/img/favicon-debug.ico', aviso=True)
     for t in (16, 32, 64):
-        png_icono(t).save(ruta('pretixbase', 'img', 'favicon-{}.png'.format(t)))
-        png_icono(t, aviso=True).save(ruta('pretixbase', 'img', 'favicon-debug-{}.png'.format(t)))
-    for nombre, t in [('favicon-16x16.png', 16), ('favicon-32x32.png', 32), ('favicon-180x180.png', 180),
-                      ('favicon-194x194.png', 194), ('apple-touch-icon.png', 180),
-                      ('android-chrome-192x192.png', 192), ('android-chrome-512x512.png', 512),
-                      ('mstile-150x150.png', 150), ('mstile-310x310.png', 310)]:
-        png_icono(t).save(ruta('pretixbase', 'img', 'icons', nombre))
+        icono(t).save(ruta('pretixbase/img/favicon-{}.png'.format(t)), optimize=True)
+        icono(t, aviso=True).save(ruta('pretixbase/img/favicon-debug-{}.png'.format(t)), optimize=True)
+    for nombre, t, lleno in [('favicon-16x16.png', 16, False), ('favicon-32x32.png', 32, False),
+                             ('favicon-180x180.png', 180, False), ('favicon-194x194.png', 194, False),
+                             ('apple-touch-icon.png', 180, True), ('android-chrome-192x192.png', 192, False),
+                             ('android-chrome-512x512.png', 512, False), ('mstile-150x150.png', 150, False),
+                             ('mstile-310x310.png', 310, False)]:
+        icono(t, lleno=lleno).save(ruta('pretixbase/img/icons/' + nombre), optimize=True)
 
     # Elemento "logo" del editor de boletos PDF (antes "powered by pretix").
-    png_logo(VIOLETA_OSCURO).save(ruta('pretixpresale', 'pdf', 'powered_by_pretix_dark.png'))
-    png_logo(BLANCO).save(ruta('pretixpresale', 'pdf', 'powered_by_pretix_white.png'))
-    escribir('pretixpresale/pdf/powered_by_pretix_dark.svg', svg_logo(VIOLETA_OSCURO, VIOLETA, BLANCO))
-    escribir('pretixpresale/pdf/powered_by_pretix_white.svg', svg_logo(BLANCO, VIOLETA, BLANCO))
-    print('Listo: marca generada en', STATIC)
+    for nombre, dib in [('dark', apilado()), ('white', apilado(NEGATIVO, BLANCO))]:
+        escribir('pretixpresale/pdf/powered_by_pretix_{}.svg'.format(nombre), dib)
+        dibujar(dib, ancho=1024).save(ruta('pretixpresale/pdf/powered_by_pretix_{}.png'.format(nombre)), optimize=True)
+
+    # Para usar en otros programas (cartelera, Liquidaciones) y documentos: ver LEEME.md.
+    escribir('andina_marca/logo-compacto.svg', compacto())
+    escribir('andina_marca/logo-compacto-blanco.svg', blanco)
+    escribir('andina_marca/logo-horizontal.svg', HORIZONTAL)
+    dibujar(compacto(), ancho=1000).save(ruta('andina_marca/logo-compacto.png'), optimize=True)
+    imagen_redes().save(ruta('andina_marca/logo-redes.png'), optimize=True)
+    print('Listo: marca', VERSION, 'generada en', STATIC)
 
 
 if __name__ == '__main__':

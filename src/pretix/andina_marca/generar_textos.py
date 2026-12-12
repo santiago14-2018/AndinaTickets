@@ -5,6 +5,10 @@ cambiando "pretix" por el nombre de la marca, más algunas correcciones de la tr
 djangojs.po son los textos de las pantallas armadas con JavaScript (por ejemplo, el editor de
 entradas en PDF).
 
+También arma locale/es_419/ (español latinoamericano, el que mandan muchos celulares): pretix tradujo ahí
+solo unas 300 frases de 6400, varias mal ("basedo en pretix"), que tapaban a las del español general. Se
+reemplazan por las del español general; lo que falta, Django ya lo toma de ahí (idioma por defecto: es).
+
 Django lee esta carpeta antes que la traducción de pretix, así que solo se reemplazan esas frases
 y la traducción original queda intacta. Se deja "pretix" donde habla del programa en sí (licencia,
 versiones, actualizaciones, pretix.eu, pretixSCAN, "basado en pretix").
@@ -88,6 +92,35 @@ def armar(dominio):
         print(' -', (c.msgstr or c.msgstr_plural.get(0, ''))[:110].replace('\n', ' '))
 
 
+def armar_latino(dominio):
+    """Las frases que pretix tradujo a es_419, con el texto del español general (ya con la marca)."""
+    def clave(e):
+        return e.msgctxt, e.msgid
+
+    carpeta = os.path.join('es_419', 'LC_MESSAGES')
+    original = polib.pofile(os.path.join(AQUI, '..', 'locale', carpeta, dominio + '.po'))
+    general = {clave(e): e for e in polib.pofile(os.path.join(ORIGEN, dominio + '.po')).translated_entries()}
+    general.update({clave(e): e for e in polib.pofile(os.path.join(DESTINO, dominio + '.po'))})
+    nuevo = polib.POFile()
+    nuevo.metadata = dict(polib.pofile(os.path.join(DESTINO, dominio + '.po')).metadata, Language='es_419')
+    for e in original.translated_entries():
+        if clave(e) in general:
+            bueno = general[clave(e)]
+            nuevo.append(polib.POEntry(
+                msgid=bueno.msgid, msgid_plural=bueno.msgid_plural, msgctxt=bueno.msgctxt,
+                msgstr=bueno.msgstr, msgstr_plural=bueno.msgstr_plural, flags=bueno.flags,
+            ))
+    if not len(nuevo):
+        return
+    destino = os.path.join(AQUI, 'locale', carpeta)
+    os.makedirs(destino, exist_ok=True)
+    po = os.path.join(destino, dominio + '.po')
+    nuevo.save(po)
+    nuevo.save_as_mofile(os.path.join(destino, dominio + '.mo'))
+    print(len(nuevo), 'de', len(original.translated_entries()), 'frases en', po)
+
+
 if __name__ == '__main__':
     for d in ('django', 'djangojs'):
         armar(d)
+        armar_latino(d)
